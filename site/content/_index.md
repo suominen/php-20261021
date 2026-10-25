@@ -10,6 +10,11 @@ cover:
   hiddenInSingle: true
 ---
 
+*This tracker is no longer updated.  Every tracked Debian suite, NixOS
+channel, nixpkgs branch, and pkgsrc branch ships the fixes for every
+PHP branch it carries; nixpkgs' unstable channels dropped PHP 8.2
+rather than update it, so `php82` hosts there move to a newer branch.*
+
 ## Summary
 
 | Field | Detail |
@@ -139,11 +144,9 @@ Debian versions are the apt-installable value, from the
 | NixOS | `nixos-unstable` — `php85` (default) | `8.5.12` | `8.5.12` | 2026-10-24 | :white_check_mark: Fixed |
 | NixOS | `nixos-unstable` — `php84` | `8.4.27` | `8.4.27` | 2026-10-24 | :white_check_mark: Fixed |
 | NixOS | `nixos-unstable` — `php83` | `8.3.36` | `8.3.36` | 2026-10-24 | :white_check_mark: Fixed |
-| NixOS | `nixos-unstable` — `php82` | `8.2.34` | — | — | :x: Vulnerable — needs 8.2.35 |
 | NixOS | `nixos-unstable-small` — `php85` (default) | `8.5.12` | `8.5.12` | 2026-10-21 | :white_check_mark: Fixed |
 | NixOS | `nixos-unstable-small` — `php84` | `8.4.27` | `8.4.27` | 2026-10-21 | :white_check_mark: Fixed |
 | NixOS | `nixos-unstable-small` — `php83` | `8.3.36` | `8.3.36` | 2026-10-21 | :white_check_mark: Fixed |
-| NixOS | `nixos-unstable-small` — `php82` | `8.2.34` | — | — | :x: Vulnerable — needs 8.2.35 |
 | NixOS | `nixos-26.05` — `php84` (default) | `8.4.27` | `8.4.27` | 2026-10-22 | :white_check_mark: Fixed |
 | NixOS | `nixos-26.05` — `php85` | `8.5.12` | `8.5.12` | 2026-10-22 | :white_check_mark: Fixed |
 | NixOS | `nixos-26.05` — `php83` | `8.3.36` | `8.3.36` | 2026-10-22 | :white_check_mark: Fixed |
@@ -162,7 +165,6 @@ Debian versions are the apt-installable value, from the
 | nixpkgs | `nixpkgs-unstable` — `php85` (default) | `8.5.12` | `8.5.12` | 2026-10-24 | :white_check_mark: Fixed |
 | nixpkgs | `nixpkgs-unstable` — `php84` | `8.4.27` | `8.4.27` | 2026-10-24 | :white_check_mark: Fixed |
 | nixpkgs | `nixpkgs-unstable` — `php83` | `8.3.36` | `8.3.36` | 2026-10-24 | :white_check_mark: Fixed |
-| nixpkgs | `nixpkgs-unstable` — `php82` | `8.2.34` | — | — | :x: Vulnerable — needs 8.2.35 |
 {.distros}
 
 ### PHP
@@ -212,11 +214,11 @@ nixpkgs builds every branch from one expression,
 and `php84` on 26.05. The NixOS `services.phpfpm` module uses
 `pkgs.php` unless a pool sets its own `phpPackage`.
 
-PHP 8.2 was removed from `master` on 2026-10-21, after its last
-release there, and the removal has since reached every unstable
-channel: `master`, `nixos-unstable`, `nixos-unstable-small`, and
-`nixpkgs-unstable` no longer carry `php82`. A host on `php82` from
-unstable has no fix and has to move to a newer branch. `php82` remains
+PHP 8.2 was removed from `master` on 2026-10-21 without taking the
+8.2.35 update, and the removal reached every unstable channel before
+the fix did: `master`, `nixos-unstable`, `nixos-unstable-small`, and
+`nixpkgs-unstable` carry no `php82`. A host on `php82` from unstable
+has no fix and has to move to a newer branch. `php82` remains
 available — and fixed — on `release-26.05` and its NixOS channels.
 
 #### Flake users
@@ -226,7 +228,7 @@ the **git branch** of that name, which the channel bot advances to
 exactly the revision the channel publishes, so an input following a
 channel name is answered by that channel's rows.
 
-Two branches have no channel gating them and will carry the fix
+Two branches have no channel gating them and carried the fix
 earlier — they are listed above as `master` and `release-26.05`:
 
 - `github:NixOS/nixpkgs/master` — the fix's first appearance anywhere

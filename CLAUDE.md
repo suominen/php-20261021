@@ -54,24 +54,24 @@ moved to the template's merged *Patch status* layout (see below).
 
 ## Your task
 
-Keep `site/content/_index.md` (the canonical tracker) up to date as the
-tracked distributions pick up PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35 or
-backport the fix.
+This tracker was archived on 2026-10-25 — it is no longer updated.
+Upstream, every tracked Debian suite (sid, forky, trixie via
+DSA-6574-1, bookworm via DLA-4848-1), `pkgsrc-current` and
+`pkgsrc-2026Q3`, and every NixOS channel and nixpkgs branch ship every
+carried branch's fixed release. The `php82` rows for `nixos-unstable`,
+`nixos-unstable-small`, and `nixpkgs-unstable` were removed at
+archiving, by the user's decision: those channels dropped `php82`
+(merge `00e46e05`) at 8.2.34 rather than update it, and the NixOS
+prose says so. The auto-update (timer, unit symlinks, worktree,
+`auto-update` branch) has been torn down; do not resume routine
+updates. If a genuinely new fact surfaces (e.g. a KEV listing), edit
+`site/content/_index.md`, rebuild with `make build`, and publish with
+`make dist` — publishing is externally visible, so ask first — but the
+default state is frozen.
 
-**In an interactive session**, rebuild with `make build` and publish
-with `make dist` — publishing is externally visible, so ask first.
-**In the scheduled headless run**, do neither: edit and commit onto the
-`auto-update` branch and stop. `make` is deliberately absent from that
-run's allowlist, and the publish happens later, from a human-reviewed
-merge.
-
-A scheduled background agent runs against this repo to refresh the
-tracker on its own. If you find the file has been edited since you
-last looked, that's likely why — re-read before assuming stale state.
-
-To retire (archive) this tracker — when every tracked distribution has
-shipped a fix, or the bug is otherwise no longer worth active tracking —
-follow `~/src/cve-tracker-template/LIFECYCLE.md` § "Retiring a tracker".
+The retirement followed `~/src/cve-tracker-template/LIFECYCLE.md`
+§ "Retiring a tracker" — the playbook for retiring (archiving) any of
+these trackers.
 
 ## Repo layout
 
