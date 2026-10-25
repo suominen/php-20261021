@@ -3,7 +3,7 @@ title: "PHP2Shell (CVE-2026-109618, CVE-2026-109619) — unauthenticated PHP RCE
 description: "PHP2Shell: two critical (CVSS 4.0 9.2) remote code execution flaws in PHP's request lifecycle, fixed in PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35 — upstream, Debian, pkgsrc, and NixOS patch status tracker"
 layout: "single"
 date: 2026-10-21
-lastmod: 2026-10-24
+lastmod: 2026-10-25
 cover:
   image: "php-20261021-tracker.png"
   alt: "PHP2Shell (CVE-2026-109618, CVE-2026-109619) — patch status tracker"
@@ -136,9 +136,9 @@ Debian versions are the apt-installable value, from the
 | pkgsrc | `pkgsrc-2026Q3` — `php85` | `php85-8.5.12` | `php85-8.5.12` | 2026-10-21 | :white_check_mark: Fixed — pullup #7310 |
 | pkgsrc | `pkgsrc-2026Q3` — `php83` | `php83-8.3.36` | `php83-8.3.36` | 2026-10-21 | :white_check_mark: Fixed — pullup #7308 |
 | pkgsrc | `pkgsrc-2026Q3` — `php82` | `php82-8.2.35` | `php82-8.2.35` | 2026-10-21 | :white_check_mark: Fixed — pullup #7307 |
-| NixOS | `nixos-unstable` — `php85` (default) | `8.5.11` | — | — | :x: Vulnerable — needs 8.5.12 |
-| NixOS | `nixos-unstable` — `php84` | `8.4.26` | — | — | :x: Vulnerable — needs 8.4.27 |
-| NixOS | `nixos-unstable` — `php83` | `8.3.35` | — | — | :x: Vulnerable — needs 8.3.36 |
+| NixOS | `nixos-unstable` — `php85` (default) | `8.5.12` | `8.5.12` | 2026-10-24 | :white_check_mark: Fixed |
+| NixOS | `nixos-unstable` — `php84` | `8.4.27` | `8.4.27` | 2026-10-24 | :white_check_mark: Fixed |
+| NixOS | `nixos-unstable` — `php83` | `8.3.36` | `8.3.36` | 2026-10-24 | :white_check_mark: Fixed |
 | NixOS | `nixos-unstable` — `php82` | `8.2.34` | — | — | :x: Vulnerable — needs 8.2.35 |
 | NixOS | `nixos-unstable-small` — `php85` (default) | `8.5.12` | `8.5.12` | 2026-10-21 | :white_check_mark: Fixed |
 | NixOS | `nixos-unstable-small` — `php84` | `8.4.27` | `8.4.27` | 2026-10-21 | :white_check_mark: Fixed |
@@ -159,9 +159,9 @@ Debian versions are the apt-installable value, from the
 | nixpkgs | `release-26.05` branch — `php85` | `8.5.12` | `8.5.12` | 2026-10-21 | :white_check_mark: Fixed |
 | nixpkgs | `release-26.05` branch — `php83` | `8.3.36` | `8.3.36` | 2026-10-21 | :white_check_mark: Fixed |
 | nixpkgs | `release-26.05` branch — `php82` | `8.2.35` | `8.2.35` | 2026-10-21 | :white_check_mark: Fixed |
-| nixpkgs | `nixpkgs-unstable` — `php85` (default) | `8.5.11` | — | — | :x: Vulnerable — needs 8.5.12 |
-| nixpkgs | `nixpkgs-unstable` — `php84` | `8.4.26` | — | — | :x: Vulnerable — needs 8.4.27 |
-| nixpkgs | `nixpkgs-unstable` — `php83` | `8.3.35` | — | — | :x: Vulnerable — needs 8.3.36 |
+| nixpkgs | `nixpkgs-unstable` — `php85` (default) | `8.5.12` | `8.5.12` | 2026-10-24 | :white_check_mark: Fixed |
+| nixpkgs | `nixpkgs-unstable` — `php84` | `8.4.27` | `8.4.27` | 2026-10-24 | :white_check_mark: Fixed |
+| nixpkgs | `nixpkgs-unstable` — `php83` | `8.3.36` | `8.3.36` | 2026-10-24 | :white_check_mark: Fixed |
 | nixpkgs | `nixpkgs-unstable` — `php82` | `8.2.34` | — | — | :x: Vulnerable — needs 8.2.35 |
 {.distros}
 
@@ -212,11 +212,12 @@ nixpkgs builds every branch from one expression,
 and `php84` on 26.05. The NixOS `services.phpfpm` module uses
 `pkgs.php` unless a pool sets its own `phpPackage`.
 
-PHP 8.2 was removed from unstable on 2026-10-21, after its last
-release there: `master` and `nixos-unstable-small` no longer carry
-`php82`, and `nixos-unstable` and `nixpkgs-unstable` will drop it as
-they advance. A host on `php82` from unstable gets no fix and has to
-move to a newer branch.
+PHP 8.2 was removed from `master` on 2026-10-21, after its last
+release there, and the removal has since reached every unstable
+channel: `master`, `nixos-unstable`, `nixos-unstable-small`, and
+`nixpkgs-unstable` no longer carry `php82`. A host on `php82` from
+unstable has no fix and has to move to a newer branch. `php82` remains
+available — and fixed — on `release-26.05` and its NixOS channels.
 
 #### Flake users
 
@@ -460,6 +461,12 @@ reproduced. Most readers never need it.
   - `nixos-unstable-small`: first shipped the fix in release
     `nixos-26.11pre1098711.c53532a93865`, 2026-10-21, which no longer
     carries `php82` (via `scripts/nixos-first-shipped`).
+  - `nixos-unstable`: first shipped the fix in release
+    `nixos-26.11pre1100280.3ec636362e18`, 2026-10-24, which no longer
+    carries `php82` (via `scripts/nixos-first-shipped`).
+  - `nixpkgs-unstable`: first shipped the fix in release
+    `nixpkgs-26.11pre1100332.901c54c08bdc`, 2026-10-24, which no
+    longer carries `php82` (via `scripts/nixos-first-shipped`).
   - `nixos-26.05-small`: first shipped the fix in release
     `nixos-26.05.12372.8c259fc0dd1f`, 2026-10-21 (via
     `scripts/nixos-first-shipped`).
