@@ -278,9 +278,12 @@ class NixosFirstShippedTest(unittest.TestCase):
                             "Unknown channel")
 
     def test_non_hex_commits_are_refused(self):
+        # "ABCDEF0" checks that uppercase hex is refused. It is a fixed
+        # string because an uppercased commit prefix that happens to
+        # be all digits is still a valid commit.
         for commit in ("-p", "--output=x", "HEAD", "master",
                        self.commits[0][:6], self.commits[0] + "0",
-                       self.commits[0][:7].upper()):
+                       "ABCDEF0"):
             with self.subTest(commit=commit):
                 self.assert_refused(self.run_script("nixos-26.05", commit),
                                     "Invalid commit")
