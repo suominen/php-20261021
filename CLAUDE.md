@@ -505,7 +505,7 @@ frozen at their final verdict.
 
 ## Build environment
 
-- Hugo **≥ 0.146.0** (PaperMod's minimum); the standard edition
+- Hugo **≥ 0.158.0** (PaperMod's minimum); the standard edition
   suffices. Debian apt is too old: `go install
   github.com/gohugoio/hugo@latest`, kept current with `gup update` (see
   `~/src/cve-tracker-template/NEW-TRACKER.md` § "Host prerequisites
@@ -879,13 +879,6 @@ When the CVE records are published in the CVE List, check whether they
 change anything the tracker states (scores, CWEs, affected ranges) and
 update the Summary and verification log; the GitHub advisories stay
 the primary source for fixed versions.
-
-## Known harmless warnings during build
-
-PaperMod's templates still call `.Language.LanguageDirection` and
-`.Language.LanguageCode`, which Hugo deprecated in 0.158.0. The build
-emits `WARN deprecated:` lines for both. Upstream theme issue — don't
-try to fix it in this repo.
 
 ## License
 
